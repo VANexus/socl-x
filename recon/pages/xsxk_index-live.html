@@ -1,0 +1,130 @@
+<html><head>
+		<base target="_self">
+		<title>学生选课</title> 
+		<script type="text/javascript" src="/jsxsd/js/jquery-min.js" language="javascript"></script>
+		<script type="text/javascript" src="/jsxsd/js/common.js" language="javascript"></script>
+		<script type="text/javascript" src="/jsxsd/js/iepngfix_tilebg.js" language="javascript"></script>
+		<link href="/jsxsd/framework/images/common.css" rel="stylesheet" type="text/css">
+		
+		<link href="/jsxsd/framework/images/workstation.css" rel="stylesheet" type="text/css">
+		<link href="/jsxsd/css/tab.css" rel="stylesheet" type="text/css"> 
+		<style type="text/css">
+			.button{ 
+				width:100px;
+				height:25px;  
+				color:#FFF; 
+				background-color:#d53939; 
+				border:0;
+				padding-left:3px;
+				padding-right:3px; 
+				cursor: pointer; 
+				font-size: 12px; 
+				font-weight: bold;
+				border:1px solid #b42323;
+			}
+			
+		</style>
+		<script type="text/javascript">
+			$(function(){ 
+				$("#topmenu li a").click(function(){
+			        $("#topmenu li").removeClass("current");
+			        $(this).parent().addClass("current"); 
+				}); 
+				
+				$("#kbmenu li a").click(function(){
+			        $("#kbmenu li").removeClass("current");
+			        $(this).parent().addClass("current"); 
+				});  
+			});	
+			
+			function exitXk(){
+				var rev = eval('(' + $.ajax({
+					url:"/jsxsd/xsxk/xsxk_exit",
+					data:{
+						jx0404id:"1"
+					},
+					async:false
+				}).responseText + ')');
+		
+				if(rev.success){
+					window.opener= null;
+					window.open("","_self");
+					window.close();
+				}else{	
+					alert(rev.message);
+				}
+			}
+			
+		</script>
+	</head> 
+	<body>
+		<div>
+			<div class="navC mb101">  
+		        <ul id="topmenu">
+		        	<li class="current">
+		            	<a href="/jsxsd/xsxk/xsxk_tzsm" target="mainFrame">选课学分情况</a>
+		            </li>
+		              
+			            <li>
+			            	<a href="/jsxsd/xsxkkc/comeInBxxk" target="mainFrame">学科基础课、专业必修课</a>
+			            </li>
+		            
+		              
+			            <li>
+			            	<a href="/jsxsd/xsxkkc/comeInXxxk" target="mainFrame">专业选修课</a>
+			            </li>
+		            
+		            
+			            <li>
+			            	<a href="/jsxsd/xsxkkc/comeInGgxxkxk" target="mainFrame">通识课</a>
+			            </li>
+		            
+		            
+			            <li>
+			            	<a href="/jsxsd/xsxkkc/comeInKnjxk" target="mainFrame">专业内跨年级课</a>
+			            </li>
+		             
+		            
+		          	 
+			            <li>
+			            	<a href="/jsxsd/xsxkkc/comeInBxqjhxk" target="mainFrame">专业内计划课</a>
+			            </li> 
+		             
+		        </ul>
+		        <div style="float: right;">
+		        	<input type="button" class="button" onclick="exitXk()" value="安全退出选课">  
+		        </div>  
+		    </div>
+			<div class="tabContext" style="height:500px;"> 
+				<iframe id="mainFrame" name="mainFrame" src="/jsxsd/xsxk/xsxk_tzsm" frameborder="0" style="width:99%;height:499px;"></iframe>
+			</div>
+		</div>
+		
+		<div>
+			<div class="navC mb101">  
+		        <ul id="kbmenu">  
+		            <li id="xkkbLi" class="current">
+		            	<a href="/jsxsd/xsxkjg/xsxkkb" target="kbFrame">选课课表</a>
+		            </li>  
+		            <li id="xkjgLi">
+		            	<a href="/jsxsd/xsxkjg/comeXkjglb" target="kbFrame">选课结果查看及退选</a> 
+		            </li>
+		            <li id="xkrzLi">
+		            	<a href="/jsxsd/xsxkjg/getTkrzList" target="kbFrame">退课日志查看</a>
+		            </li>
+		            <!--   
+		            <li id="xktkLi">
+		            	<a href="/jsxsd/xsxkjg/comeXkjglb" target="kbFrame">课程停开列表</a> 
+		            </li>
+		             -->    
+		        </ul>  
+		    </div>
+			<div class="tabContext">
+				<iframe id="kbFrame" name="kbFrame" src="/jsxsd/xsxkjg/xsxkkb" frameborder="0" style="width:99%;height:499px;"></iframe>
+			</div>
+		</div>
+		
+	
+
+
+</body></html>

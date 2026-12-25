@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "@cbr-maw/design-system/tokens.css";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--surface-sunken);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    background: var(--surface-sunken);
+    color: var(--text-primary);
+    font-size: var(--text-body);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  code {
+    font-family: var(--font-mono);
+  }
+}

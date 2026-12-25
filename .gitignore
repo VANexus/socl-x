@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js build outputs
+.next/
+out/
+tsconfig.tsbuildinfo
+
+# Go build outputs
+/socl-control
+/socl-x
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Rust build outputs
+engine/target/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

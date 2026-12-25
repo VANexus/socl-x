@@ -1,0 +1,144 @@
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>广东财经大学综合教务管理系统-强智科技</title> 
+<style>
+body,div,dl,dt,p,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,form,fieldset,input,textarea,blockquote,th,td { 
+padding:0; 
+margin:0 auto; font-family:"微软雅黑"}
+.wapbg{ background:url(/jsxsd/framework/images/index/tpbg.gif); height:446px;}
+.wap{ margin:0 auto; width:955px;}
+.top{ height:150px; padding-left:85px;}
+.middle{ height:296px;background:url(/jsxsd/framework/images/index/bgtp.gif) no-repeat; height:296px;position:relative; width:955px;}
+.dl{width:312px;height:230px;position:absolute;right:60px;top:30px}
+.dlti{font-size:24px;color:#333;position:absolute;top:5px;
+}
+.dlmi{ float:left; width:312px; line-height:45px;font-size:17px;color:#333;position:absolute;top:70px;}
+.dlmi input{ float:right; height:28px; width:228px; border:1px solid #DDDDDD;position:absolute;left:77px;}
+.dlj{ color:#666;position:absolute;top:180px;left:77px;width: 113px;}
+.dlau{position:absolute;left:315px;top:171px;height:45px;width:45px;font-size:16px;
+}
+.dlau a{ background:url(/jsxsd/framework/images/index/dlau.gif) no-repeat; display:block; width:45px; height:45px;}
+.dlau1{position:absolute;left:363px;top:171px;height:45px;width:45px;font-size:16px;}
+.dlau1 a{ background:url(/jsxsd/framework/images/index/dlau1.gif) no-repeat; display:block; width:45px; height:45px;}
+.end{position:absolute;font-size:15px;color:#999;float:left;width:809px;left: 85px;top: 304px;
+}
+.end span{float:right;}
+.end span a{ color:#999; text-decoration:none;}
+ </style>
+</head>
+<body>
+<form action="/jsxsd/xk/LoginToXkLdap" method="post" id="Form1" name="Form1" onsubmit="return submitForm1();">
+<div class="wapbg">
+<div class="wap">
+<div class="top"><img style="padding-top:80px" src="/jsxsd/framework/images/index/index_02.png" width="474px" height="61px" /></div>
+<div class="middle">
+<div class="dl"><div class="dlti">用户登录</div>
+<div class="dlmi"><p>用户名:</p><input style="position:absolute; top:7px;" name="USERNAME"　id="xh" type="text" value="" /><p>密码:</p><input
+ style="position:absolute; top:54px;" name="PASSWORD" id="pwd"  type="password" value=""/> 
+
+				<p>验证码:</p><input type="text" name="RANDOMCODE" id="RANDOMCODE" maxlength="6" class="input"  style="position:absolute; top:100px;width: 153px;" /><img  src="/jsxsd/verifycode.servlet" id="SafeCodeImg"
+	 onclick="ReShowCode()" width="65" height="32px" style="position:absolute; top:100px;margin-left: 240px;" /> 
+
+<br />
+<font color="red">请先登录系统</font>
+ </div>
+ <br/>
+<div class="dlj" style="display:none;"><input style="margin-right:5px;" name="jzmmid" id="jzmmid" type="checkbox" value="1"  />记住用户名</div>
+<input type="submit" id="btnSubmit" class="dlau"  title="点击登录" value="" style="margin—left: border: 0px;background: url(/jsxsd/framework/images/index/dlau.gif) no-repeat;"/>
+
+<div class="dlau1"><a href="#"></a>
+</div>
+</div><div class="end">湖南强智科技发展有限公司 版权所有<span><a href="#">隐私声明</a>|<a href="#">设为首页</a></span></div>
+</div></div></div>
+</form></body>
+<script language="javascript">
+	//init();//0001571
+	/*
+	function init(){
+		String login_username = getCookie("login_username");
+		if(login_username != ""){
+			document.getElementById("Form1").USERNAME.value = login_username;
+		}		
+	}*/
+	function ReShowCode(){
+			var SafeCodeImg = document.getElementById('SafeCodeImg');
+			var url="/jsxsd/verifycode.servlet?t="+Math.random();
+			SafeCodeImg.src = url; 
+		}
+	function submitForm1(){  
+		try{
+			
+			var xh = document.getElementById("Form1").USERNAME;
+			var pwd = document.getElementById("Form1").PASSWORD; 
+			
+			if(xh.value==""){
+				alert('用户名不能为空!');
+				return false;
+			}
+			if(pwd.value==""){
+				alert('密码不能为空!');
+				return false;
+			} 
+			var jzmmid = document.getElementById("Form1").jzmmid;  
+		
+			return true;
+		}catch(e){
+			alert(e.Message);
+			return false;
+		}
+	}	
+	//根据用户帐号选择登录服务器
+	function selectServer(uName){
+		var enableServers = true;//是否启用多服务器 true/false
+		var serversArray = new Array();//服务器列表
+
+		;
+			serversArray[0] = "http://172.19.13.60:80/jsxsd/";
+		;
+			serversArray[1] = "http://172.19.13.62:80/jsxsd/";
+		;
+			serversArray[2] = "http://172.19.13.61:80/jsxsd/";
+		;
+			serversArray[3] = "http://172.19.13.63:80/jsxsd/";
+		;
+			serversArray[4] = "http://172.19.13.101:80/jsxsd/";
+		;
+			serversArray[5] = "http://172.19.13.102:80/jsxsd/";
+		;
+			serversArray[6] = "http://172.19.13.103:80/jsxsd/";
+		;
+			serversArray[7] = "http://172.19.13.104:80/jsxsd/";
+		;
+			serversArray[8] = "http://172.19.13.105:80/jsxsd/";
+		;
+			serversArray[9] = "http://172.19.13.106:80/jsxsd/";
+		;
+			serversArray[10] = "http://172.19.13.100:8380/jsxsd/";
+		;
+			serversArray[11] = "http://172.19.13.100:80/jsxsd/";
+		;
+			serversArray[12] = "http://172.19.13.108:80/jsxsd/";
+		;
+			serversArray[13] = "http://172.19.13.109:80/jsxsd/";
+		
+	
+		var loginUrl = "xk/LoginToXk";
+		if(enableServers == true){
+			if(!/[^\d]/.test(uName)){//必须为数字
+				var modVal = eval(uName % serversArray.length);
+				loginUrl = serversArray[modVal] + loginUrl;
+			}else{
+				loginUrl = serversArray[0] + loginUrl;
+			}
+		}else{
+			loginUrl = "/jsxsd"+ loginUrl;
+		}
+		return loginUrl;
+	}	
+</script>
+</html>

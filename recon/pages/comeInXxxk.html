@@ -1,0 +1,406 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+ 
+
+<html>
+	<head>
+		<base target='_self'>
+		<title>学生选课中</title>  
+		<link href="/jsxsd/framework/images/common.css" rel="stylesheet" type="text/css" />
+		
+		<link href="/jsxsd/framework/images/workstation.css" rel="stylesheet" type="text/css" />
+		<link href="/jsxsd/js/dataTables/css/demo_page.css" rel="stylesheet" type="text/css"/>
+		<link href="/jsxsd/js/dataTables/css/demo_table.css" rel="stylesheet" type="text/css"/> 
+		
+		<script type="text/javascript" src="/jsxsd/js/jquery-min.js" language="javascript" ></script>
+		<script type="text/javascript" src="/jsxsd/js/common.js" language="javascript" ></script>
+		<script type="text/javascript" src="/jsxsd/js/iepngfix_tilebg.js" language="javascript" ></script>
+		<script type="text/javascript" src="/jsxsd/js/dataTables/jquery.dataTables.min.js"></script>
+		
+		<link href="/jsxsd/js/easyui/themes/gray/easyui.css" rel="stylesheet" type="text/css" />
+		<link href="/jsxsd/js/easyui/themes/icon.css" rel="stylesheet" type="text/css" /> 
+		<link href="/jsxsd/css/reveal/reveal.css" rel="stylesheet" type="text/css"/> 
+		<style>
+		#dataView_paginate .waiting{cursor:not-allowed;cursor:wait;}
+		</style>
+		
+		<script type="text/javascript" src="/jsxsd/js/jquery-1.8.0.min.js" language="javascript" ></script>
+		<script type="text/javascript" src="/jsxsd/js/dataTables/jquery.dataTables.min.js"></script>
+		<script type="text/javascript" src="/jsxsd/js/easyui/jquery.easyui.min.js" language="javascript" ></script>
+		<script type="text/javascript" src="/jsxsd/js/easyui/locale/easyui-lang-zh_CN.js" language="javascript" ></script>
+		
+		<script type="text/javascript" >
+			$(document).ready(function(){
+				$("#xkzyView").window("close");
+				$("#xkjfView").window("close");
+				//可选课程列表
+				queryKxkcList();  
+			});
+			
+			function queryKxkcList(){  
+				var qycqxk = "0";
+				var flag1 = false;
+				var flag2 = false;
+				if(qycqxk=="1"){
+					flag1 = true;
+				}else{
+					flag2 = true;
+				} 
+				
+				$("#mainDiv").html("<table id=\"dataView\" width=\"100%\" class=\"display\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"></table>");
+				$("#dataView").dataTable({
+					"bPaginate": true, 
+					"bLengthChange": false, 	
+					"bFilter": false, 	
+					"bSort": false, 	
+					"bInfo": true,	
+					"bAutoWidth": true,
+					"sPaginationType": "full_numbers",
+					"oLanguage":{
+	                    "sLengthMenu": "每页显示 _MENU_ 条记录",
+	                    "sZeroRecords": "对不起，查询不到任何相关数据",
+	                    "sInfo": "当前显示 _START_ 到 _END_ 条，共 _TOTAL_ 条记录",
+	                    "sInfoEmtpy": "找不到相关数据",
+	                    "sProcessing": "正在加载中...",
+	                    "sSearch": "搜索",
+	                    "sInfoEmpty": "显示 0 至 0 共 0 项",
+						"oPaginate": { "sFirst": "首页", "sPrevious": "上一页 ", "sNext": "下一页 ", "sLast": "末页 " }
+	                },
+	                "bServerSide":true,
+	                "iDisplayLength":15,			
+	                "sAjaxSource":"/jsxsd/xsxkkc/xsxkXxxk",
+					"fnServerData": retrieveData, 
+	                "bProcessing": true,
+	                "aoColumns": [ 
+			            {"mDataProp":"kch","sTitle": "课程号","sWidth":"140px",sClass:"center"},
+			            {"mDataProp":"kcmc","sTitle": "课程名" ,sClass:"center"}, 
+			            {"mDataProp":"xf","sTitle": "学分","sWidth":"50px",sClass:"center"},
+			            {"mDataProp":"skls","sTitle": "上课老师","fnRender": function (oObj) {
+			            	if(oObj.aData.skls=="&nbsp;"){
+			            		return "未安排";
+			            	}
+			             	var xms = oObj.aData.skls||"";
+			            	xms = xms.replace(/^\s*,?/,"").replace(/\s*,?\s*$/,"");
+			            	xms = xms.split(",");
+			            	
+			            	var jg0101ids = oObj.aData.jg0101id||"";
+			            	jg0101ids = jg0101ids.replace(/^\s*,?/,"").replace(/\s*,?\s*$/,"");
+			            	jg0101ids = jg0101ids.split(",");
+			            	
+							return $.map(jg0101ids, function(elmt, idx){
+	                            return '<a style=\"color:blue;text-decoration:underline;\" data-reveal-id=\"zyModal\"  data-animation=\"fade\" href="javascript:void(0);" onclick="findTeacher(' + elmt + ')">'+xms[idx]+'</a>';
+							}).join("，");
+			            },sClass:"center"},
+			            {"mDataProp":"xqid","sTitle": "上课校区","sWidth":"60px","fnRender": function (oObj) {
+			            	var xqid = oObj.aData.xqid
+			            	if(xqid ==1){
+			            		return "<p align=center>广州校区</p>";
+			            	}else{
+			            		return "<p align=center>佛山校区</p>";
+			            	}
+			            }},
+			            {"mDataProp":"sksj","sTitle": "上课时间",sClass:"center" },
+			            {"mDataProp":"skdd","sTitle": "上课地点" ,sClass:"center"},
+			            {"mDataProp":"xxrs","sTitle": "课堂人数","sWidth":"60px",sClass:"center" },
+			            {"mDataProp":"xkrs","sTitle": "选课人数","sWidth":"60px",sClass:"center","bVisible":flag1},
+			            {"mDataProp":"czrs","sTitle": "已选中人数","sWidth":"60px",sClass:"center","bVisible":flag1},
+			            {"mDataProp":"syrs","sTitle": "剩余量","sWidth":"60px",sClass:"center","bVisible":flag2,"fnRender": function (oObj) {
+			            	if(oObj.aData.syrs <= 0){
+			            		return "0";
+			            	}else{
+			            		return oObj.aData.syrs;
+			            	}
+			            }},
+			            {"mDataProp":"bj","sTitle": "备注" ,sClass:"center"},
+			            {"mDataProp":"ctsm","sTitle": "选课冲突情况","fnRender": function (oObj) {
+			            	if(oObj.aData.sfYx == "1"){
+			            		return "<p align=center>该教学班已选</p>";
+			            	}
+			            	return oObj.aData.ctsm;
+			            }},
+			            {"mDataProp":"czOper","sTitle": "操作","sWidth":"80px",sClass:"center"}
+			        ]
+				});
+			}
+			
+			//点击查看教学班教师信息详情
+			function findTeacher(jg0101id){
+				url = "/jsxsd/jsxx/jsxx_query_detail?jg0101id="+jg0101id;
+				window.open(url);
+			}	
+			
+			//查询可选课程数据请求返回方法
+			function retrieveData(sSource,aoData,fnCallback){ 
+				$.ajax({
+					type:"post",
+					url:sSource,
+					data:aoData,
+					success:function(resp){ 
+						fnCallback(kxkcHandleData($.parseJSON(resp)));
+						$("#dataView_paginate .paginate_button").click(function(e){ $("#dataView_paginate .paginate_button").addClass("waiting");  });
+					}	
+				});
+			}
+			
+			//可选课程数据加工
+			function kxkcHandleData(data){
+				var jsdata = data.aaData;  
+				var qycqxk = "0";
+				var cqxklx = "";
+				for(var idx=0; idx<jsdata.length; idx++){
+					var jsObj = jsdata[idx]; 
+					 
+					var kxh = jsObj.kxh; 
+					if(jsObj.kxh==null || kxh==""){
+						jsObj.kxh="&nbsp;";
+					}
+					var skls = jsObj.skls;
+					if(skls==null || skls==""){
+						jsObj.skls="&nbsp;";
+					} 
+					var ctsm = jsObj.ctsm;
+					if(ctsm==null || ctsm==""){
+						jsObj.ctsm="&nbsp;";
+					} 
+					
+					//是否启用抽签
+					if(qycqxk=="1"){
+						if(cqxklx=="1"){
+							//随机模式
+							jsObj.czOper = "<a style=\"color:blue;text-decoration:underline;\"  href=\"javascript:xsxkOper('"+jsObj.jx0404id+"');\">选课</a>";
+						}else if(cqxklx=="2"){ 
+							
+							if(jsObj.sfYx == "1"){
+								//报志愿模式
+								jsObj.czOper = "已选";
+							}else{
+								//报志愿模式
+								jsObj.czOper = "<a style=\"color:blue;text-decoration:underline;\" data-reveal-id=\"zyModal\" "
+													+" data-animation=\"fade\" onclick=\"javascript:openXkzyView('"+jsObj.jx0404id+"');\"  href=\"#\">选课</a>";
+							}
+							
+						}else if(cqxklx=="3"){
+							//投积分模式
+							jsObj.czOper = "<a style=\"color:blue;text-decoration:underline;\" data-reveal-id=\"jfModal\" "
+												+" data-animation=\"fade\" onclick=\"javascript:openXkjfView('"+jsObj.jx0404id+"');\"  href=\"#\">选课</a>";
+						}else{
+							jsObj.czOper="&nbsp";
+						}
+					}else{
+						if(jsObj.sfYx == "1"){
+							//报志愿模式
+							jsObj.czOper = "已选";
+						}else{
+						jsObj.czOper = "<a style=\"color:blue;text-decoration:underline;\" href=\"javascript:xsxkFun('"+jsObj.jx0404id+"');\">选课</a>"; 
+						} 
+					}
+				}
+				data.aaData=jsdata;
+				return data;
+			}
+			
+			
+			function xsxkOper(jx0404id){
+				if(!window.confirm("提示：你确认选择当前课程班级？")){
+					return;
+				}  
+				var rev = eval('(' + $.ajax({
+					url:"/jsxsd/xsxkkc/xxxkOper",
+					data:{
+						jx0404id:jx0404id
+					},
+					async:false
+				}).responseText + ')');
+		
+				if(rev.success){
+					alert("提交成功！"); 
+					
+					parent.window.document.getElementById("xkkbLi").className = "current";
+					parent.window.document.getElementById("xkjgLi").className = "";
+					parent.window.document.getElementById("xkrzLi").className = "";
+				//	parent.window.document.getElementById("xktkLi").className = "";
+					//刷新页面
+					queryKxkcList();  
+					//刷新课表页面
+					parent.window.frames["kbFrame"].location.href="/jsxsd/xsxkjg/xsxkkb"; 
+					
+				}else{	
+					alert(rev.message);
+				}
+			}
+			
+			
+			function openXkzyView(jx0404id){
+				$("#jx0404id").val(jx0404id);
+				$("#xkzyView").show().window("open");
+			}
+			
+			function openXkjfView(jx0404id){
+				$("#jx0404id").val(jx0404id);
+				$("#xkjfView").show().window("open");
+			}
+			function xsxkFun(jx0404id){
+				if(!window.confirm("提示：你确认选择当前课程班级？")){
+					return;
+				} 
+				checkXq(jx0404id,"","");
+			}
+			function zyxkFun(){
+				var xkzy = $("#xkzy").val();
+				var jx0404id = $("#jx0404id").val();  
+				checkXq(jx0404id,xkzy,"");
+			}
+			
+			function trjfFun(){
+				var trjf = $("#trjf").val();
+				var jx0404id = $("#jx0404id").val(); 
+				checkXq(jx0404id,"",trjf);
+			}
+			
+			function checkXq(jx0404id,xkzy,trjf){
+				url="/jsxsd/xsxkkc/checkXq";
+				//定义ajax对象
+			 	 $.ajax( {    
+					url:url,   
+			  		type:'get',    
+			  		cache:false,    
+					dataType:'json',
+					data:{'jx0404id':jx0404id},
+					success:function(data) {
+						if(data.status==1){
+							if(!window.confirm("提示：当前课堂所在校区和你所在校区不一致，是否坚持选择该课堂？")){
+								return;
+							}
+							xsxkOper(jx0404id,xkzy,trjf);
+						}else{
+							xsxkOper(jx0404id,xkzy,trjf);
+						}},    
+						error:function() {       
+							alert("获取校区失败！");  
+						}         
+				  	});	
+			}
+			
+			function xsxkOper(jx0404id,xkzy,trjf){ 
+				 if(trjf!=null && trjf!=""){
+					//积分必修是正整数
+					var chk = /^[0-9]*[1-9][0-9]*$/;
+					if(!chk.test(trjf)){
+						alert("提示：选课投入积分必修是正整数！");
+						return false;
+					}
+				}
+			
+				//检查成绩是否及格
+				 url="/jsxsd/xsxkkc/checkXscj";
+				//定义ajax对象
+			 	 $.ajax( {    
+					url:url,   
+			  		type:'get',    
+			  		cache:false,    
+					dataType:'json',
+					data:{'jx0404id':jx0404id},
+					success:function(data) {
+					    var status=data.status;
+					    var cxxdlx="1";//初修成绩1，重修成绩2
+					    if(status=="1"||status=="2"){
+					      cxxdlx="2";
+					    }
+						if(data.status==1){
+							/*if(!window.confirm("提示：该课程成绩已经及格，是否重复修读？")){
+								return;
+							}
+							xsxkOper_new(jx0404id,xkzy,trjf,cxxdlx);*/
+							alert("该课程成绩已经及格！");  
+							return;
+							
+						}else{
+							xsxkOper_new(jx0404id,xkzy,trjf,cxxdlx);
+						}},    
+						error:function() {       
+							alert("获取成绩失败！");  
+						}         
+				  	});
+			}
+			
+			
+			
+			function xsxkOper_new(jx0404id,xkzy,trjf,cxxdlx){ 
+			    /*
+				if(trjf!=null && trjf!=""){
+					//积分必修是正整数
+					var chk = /^[0-9]*[1-9][0-9]*$/;
+					if(!chk.test(trjf)){
+						alert("提示：选课投入积分必修是正整数！");
+						return false;
+					}
+				}
+				*/
+				var rev = eval('(' + $.ajax({
+					url:"/jsxsd/xsxkkc/xxxkOper",
+					data:{
+						jx0404id:jx0404id,
+						xkzy:xkzy,
+						trjf:trjf,
+						cxxdlx:cxxdlx
+					},
+					async:false
+				}).responseText + ')');
+		
+				if(rev.success){
+					alert("提交成功！"); 
+					
+					$("#xkzyView").window("close");
+					$("#xkjfView").window("close");
+					
+					parent.window.document.getElementById("xkkbLi").className = "current";
+					parent.window.document.getElementById("xkjgLi").className = "";
+					parent.window.document.getElementById("xkrzLi").className = "";
+				//	parent.window.document.getElementById("xktkLi").className = "";
+					//刷新选课页面
+					queryKxkcList();
+					//刷新课表页面
+					parent.window.frames["kbFrame"].location.href="/jsxsd/xsxkjg/xsxkkb"; 
+					
+				}else{	
+					alert(rev.message);
+				}
+			}
+			
+			
+		</script>
+	</head> 
+	<body> 
+			<div id="xkzyView" class="easyui-window" title="请选择选课志愿" style="width:550px;height:220px;display:none;" 
+					data-options="collapsible:false,minimizable:false,maximizable:false,modal:true" align="center">
+			<br>
+			<div style="height:60px;line-height:60px;" align="center">
+				选课志愿：
+				<select id="xkzy">
+					 
+						<option value="1">第一志愿</option>
+					 
+						<option value="2">第二志愿</option>
+					 
+						<option value="3">第三志愿</option>
+					 
+				</select>
+				&nbsp;&nbsp;&nbsp;
+				<input type="button" value=" 确 定 " onclick="zyxkFun()"> 
+			</div> 
+		</div>
+		<input id="jx0404id" type="hidden">
+		
+		<div id="xkjfView" class="easyui-window" title="请投入选课积分" style="width:550px;height:220px;display:none;" 
+					data-options="collapsible:false,minimizable:false,maximizable:false,modal:true" align="center">
+			<br>
+			<div style="height:60px;line-height:60px;" align="center">
+				投入积分：<input type="text" id="trjf" size="15">
+				&nbsp;&nbsp;&nbsp;
+				<input type="button" value=" 确 定 " onclick="trjfFun()"> 
+			</div>
+		</div>
+		<div id="mainDiv" style="width:99%;margin-left:10px;margin-top:20px;"></div> 
+	</body>
+</html>
+

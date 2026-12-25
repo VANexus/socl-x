@@ -1,0 +1,4 @@
+allowBuilds:
+  "@openuidev/lang-core": true
+  sharp: false
+  unrs-resolver: false

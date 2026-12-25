@@ -1,0 +1,83 @@
+{
+  "armed": true,
+  "fired": false,
+  "firing": false,
+  "fireAt": "2026-12-24T12:30:00+08:00",
+  "now": "2026-12-24T11:53:56.156293169+08:00",
+  "attempts": null,
+  "targets": [
+    {
+      "id": "202620272003075",
+      "group": "stats",
+      "name": "数理统计",
+      "teacher": "刘娟",
+      "time": "周三 7-8＋单周周四 5-6",
+      "endpoint": "bxxkOper"
+    },
+    {
+      "id": "202620272002445",
+      "group": "database",
+      "name": "数据库",
+      "teacher": "邓宇乔",
+      "time": "单周周四 9-10＋周五 5-6",
+      "endpoint": "bxxkOper"
+    },
+    {
+      "id": "202620272006196",
+      "group": "english",
+      "name": "职场英语",
+      "teacher": "邵丹",
+      "time": "1-8周 周五 3-4",
+      "endpoint": "bxxkOper"
+    },
+    {
+      "id": "202620272006185",
+      "group": "english",
+      "name": "职场英语",
+      "teacher": "夏玉宇",
+      "time": "1-8周 周五 3-4",
+      "endpoint": "bxxkOper"
+    },
+    {
+      "id": "202620272002360",
+      "group": "history",
+      "name": "中国近现代史纲要",
+      "teacher": "陈丽园",
+      "time": "周一 5-6",
+      "endpoint": "bxxkOper"
+    },
+    {
+      "id": "202620272002178",
+      "group": "history",
+      "name": "中国近现代史纲要",
+      "teacher": "邓玉柱",
+      "time": "周一 5-6",
+      "endpoint": "bxxkOper"
+    },
+    {
+      "id": "202620272007646",
+      "group": "pe",
+      "name": "体质健康教育",
+      "teacher": "王建国",
+      "time": "9-16周 周一 5-6",
+      "endpoint": "ggxxkxkOper"
+    },
+    {
+      "id": "202620272007650",
+      "group": "pe",
+      "name": "体质健康教育",
+      "teacher": "王旭海",
+      "time": "9-16周 周一 5-6",
+      "endpoint": "ggxxkxkOper"
+    },
+    {
+      "id": "202620272007622",
+      "group": "pe",
+      "name": "体质健康教育",
+      "teacher": "王建国",
+      "time": "1-8周 周一 5-6",
+      "endpoint": "ggxxkxkOper"
+    }
+  ],
+  "completed": {}
+}
